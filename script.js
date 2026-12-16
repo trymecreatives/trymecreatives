@@ -479,12 +479,12 @@ if (playlistItems.length > 0 && playlistInfo) {
         },
 
         12: {
-            title: "Playlist 12",
+            title: "Incoming",
             songs: "16",
-            age: "18+",
-            by: "tryme creatives",
-            image: "YOUR-PLAYLIST-COVER-12.jpg",
-            youtube: "YOUR-YOUTUBE-LINK-12"
+            age: "25+",
+            by: "Fix It",
+            image: "Bantu Tattoos MY CONTACT LIST 8.jpg",
+            youtube: "https://www.youtube.com/watch?v=FjFPy3N2tV4&list=PLI_5-DAXTgiE"
         },
 
     
@@ -1340,3 +1340,4 @@ const SUPABASE_KEY = "sb_publishable_hg5dj-tO1IbtfTIC4c-ALA_ihLAYzvU";
     showCards();
     startAutoPlay();
 })();
+
