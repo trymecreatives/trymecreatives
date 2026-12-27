@@ -2813,6 +2813,102 @@ body {
 }
 
 
+/* =========================================
+   WHATSAPP CARD 9 — 2026 - 2020
+   ========================================= */
+
+.whatsapp-year-card {
+    display: block;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    box-sizing: border-box;
+
+     border: 2px solid rgba(245, 248, 252, 0.85);
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.whatsapp-year-card:hover {
+    border-color: #D4AF37;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+  
+}
+
+.whatsapp-year-card:active {
+    transform: scale(0.97);
+}
+
+/* DARKEN BACKGROUND PICTURE AND VIDEO */
+
+.whatsapp-year-dark {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    background: rgba(0, 0, 0, 0.88);
+
+    pointer-events: none;
+}
+
+/* RECTANGULAR FRAME */
+
+.whatsapp-year-frame {
+    position: absolute;
+    inset: 12px;
+
+    z-index: 3;
+
+    border: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+}
+
+/* 2026 - 2020 TEXT */
+
+.whatsapp-year-text {
+    color: #ffffff;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    white-space: nowrap;
+
+    position: relative;
+    z-index: 4;
+
+    margin-left: -8px;
+}
+
+/* RIGHT ARROW */
+
+.whatsapp-year-arrow {
+    position: absolute;
+
+    right: 9px;
+    top: 50%;
+
+    width: 36px;
+    height: 36px;
+
+    border-top: 4px solid #ffffff;
+    border-right: 4px solid #ffffff;
+
+    transform: translateY(-50%) rotate(45deg);
+
+    box-sizing: border-box;
+}
+
+
+
 
 
 
