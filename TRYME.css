@@ -2911,6 +2911,385 @@ body {
 
 
 
+/* =====================================================
+   WATCHLIST
+   HEADING AND ADVERTISEMENT
+   ===================================================== */
+
+.watchlist-section {
+
+    margin-top: 15px;
+
+    padding-top: 15px;
+
+    border-top:
+
+        2px solid rgba(255, 255, 255, 0.25);
+
+}
+
+
+
+.watchlist-heading-row {
+
+    display: flex;
+
+    align-items: center;
+
+    width: 100%;
+
+    margin-bottom: 10px;
+
+    gap: 0;
+
+}
+
+
+
+.watchlist-section h2 {
+
+    flex: 0 0 auto;
+
+    margin: 0;
+
+    color: #000;
+
+    font-size: clamp(16px, 2vw, 24px);
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    text-align: left;
+
+}
+
+
+
+/* =========================================================
+
+   watchlist AD
+
+   ========================================================= */
+
+.watchlist-ad {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex: 1 1 auto;
+
+    min-width: 0;
+
+    height: 43px;
+
+    margin-top: -15px;
+
+    margin-left: clamp(8px, 2vw, 30px);
+
+    margin-right: 0;
+
+    padding: 0 10px;
+
+    border:
+
+        1px solid rgba(201, 162, 39, 0.55);
+
+    border-radius: 6px;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            rgba(201, 162, 39, 0.30),
+
+            rgba(97, 85, 102, 0.92) 35%,
+
+            rgba(97, 85, 102, 0.98) 65%,
+
+            rgba(201, 162, 39, 0.18)
+
+        );
+
+    box-shadow:
+
+        inset 0 1px 2px rgba(255, 255, 255, 0.35),
+
+        inset 0 -2px 4px rgba(0, 0, 0, 0.30),
+
+        0 2px 5px rgba(0, 0, 0, 0.30);
+
+    color: #f7f4f6;
+
+    font-family:
+
+        Georgia,
+
+        "Times New Roman",
+
+        serif;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    text-align: center;
+
+}
+
+
+
+.watchlist-ad::before {
+
+    display: none;
+
+}
+
+
+
+.watchlist-ad-text {
+
+    display: inline-block;
+
+    white-space: nowrap;
+
+    transition:
+
+        opacity 0.25s ease;
+
+}
+
+
+
+.watchlist-ad-text.ad-changing {
+
+    opacity: 0;
+
+}
+
+
+
+/* =====================================
+   WATCHLIST CARDS
+   ===================================== */
+
+.watchlist-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 160px));
+    gap: 5px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* TODAY CARD */
+
+.watchlist-today-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 0.78;
+    border: 2px solid rgba(245, 248, 252, 0.85);
+    padding: 8px;
+    box-sizing: border-box;
+    background: #fff;
+    color: #000;
+    font-family: Georgia, "Times New Roman", serif;
+    overflow: hidden;
+
+    box-shadow:
+        0 2px 6px rgba(45, 55, 72, 0.16),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+
+
+
+.watchlist-today-card h3 {
+    margin: 56px 0 6px;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.watchlist-today-icon {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    font-size: 20px;
+}
+
+.watchlist-today-details {
+    padding-left: 5px;
+}
+
+.watchlist-today-details strong,
+.watchlist-today-available strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 2px;
+}
+
+.watchlist-today-details p {
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.15;
+}
+
+.watchlist-today-available {
+    padding-left: 5px;
+    margin-top: 5px;
+}
+
+.watchlist-today-platforms {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 5px;
+}
+
+
+
+/* YOUTUBE PLATFORM ICON — SIZE FIX */
+
+.watchlist-today-platforms a.watchlist-youtube-icon {
+    margin-top: -10px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px !important;
+    height: 34px !important;
+
+    min-width: 42px;
+    flex: 0 0 42px;
+
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0;
+}
+
+.watchlist-today-platforms a.watchlist-youtube-icon img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain;
+}
+
+.watchlist-youtube-icon img {
+    filter:
+        drop-shadow(2px 3px 2px rgba(0, 0, 0, 0.7))
+        drop-shadow(0px 0px 4px rgba(255, 255, 255, 0.25));
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.watchlist-youtube-icon img:hover {
+    transform: translateY(-3px) scale(1.05);
+    filter:
+        drop-shadow(3px 5px 3px rgba(0, 0, 0, 0.8))
+        drop-shadow(0px 0px 6px rgba(255, 255, 255, 0.35));
+}
+
+
+
+
+
+
+/* TODAY CARD IMAGE AND VIDEO */
+
+.watchlist-today-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+
+
+.watchlist-today-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.30);
+    z-index: 1;
+    pointer-events: none;
+}
+
+
+
+
+.watchlist-today-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 0;
+}
+
+.watchlist-today-media.status-active {
+    opacity: 1;
+}
+
+
+
+
+
+/* TODAY CARD — CLEAR TEXT */
+
+.watchlist-today-content {
+    color: #FFFFFF !important;
+    text-shadow: 1px 1px 3px #000000;
+     position: relative;
+    z-index: 2;
+}
+
+.watchlist-today-content h3 {
+    color: #FFD700 !important;
+    font-size: 17px;
+    font-weight: 900;
+    text-shadow: 2px 2px 4px #000000;
+}
+
+.watchlist-today-content strong {
+    color: #FFFFFF !important;
+    font-size: 14px;
+    font-weight: 900;
+    text-shadow: 1px 1px 3px #000000;
+}
+
+.watchlist-today-content p {
+    color: #FFFFFF !important;
+    font-weight: 700;
+    text-shadow: 1px 1px 3px #000000;
+}
+
+
+/* TODAY CARD LABEL COLOURS */
+
+.watchlist-today-details strong {
+    color: #39FF14 !important; /* Green */
+}
+
+.watchlist-today-available strong {
+    color: #C77DFF !important; /* Purple */
+}
+
+
+.watchlist-today-icon {
+    color: #FFD700 !important;
+    text-shadow: 1px 1px 4px #000000;
+    position: absolute;
+    z-index: 3;
+}
+
+
+
+
+
 
 
 
@@ -3283,8 +3662,41 @@ body {
     }
    
 
-}
 
+
+
+/* WATCHLIST — MEDIUM SCREENS */
+
+    .watchlist-heading-row {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        margin-bottom: 8px;
+        gap: 0;
+    }
+
+    .watchlist-section h2 {
+        flex: 0 0 auto;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    .watchlist-ad {
+        flex: 1 1 auto;
+        min-width: 0;
+        height: clamp(28px, 4vw, 38px);
+        margin-top: 2px;
+        margin-left: clamp(8px, 2vw, 20px);
+        margin-right: 0;
+        padding: 0 6px;
+        box-sizing: border-box;
+    }
+
+    .watchlist-ad-text {
+        white-space: nowrap;
+        text-align: center;
+    }
+}
 
 
 /* =========================================================
@@ -4380,6 +4792,105 @@ body {
 
 
 
+    /* WATCHLIST */
+
+
+.watchlist-section {
+
+        margin-top: 12px;
+
+        padding-top: 12px;
+
+    }
+
+
+
+    .watchlist-heading-row {
+
+        display: flex;
+
+        align-items: center;
+
+        width: 100%;
+
+        height: 22px;
+
+        margin-bottom: 8px;
+
+        gap: 0;
+
+    }
+
+
+
+    .watchlist-section h2 {
+
+        flex: 0 0 auto;
+
+        margin: 0;
+
+        font-size:
+
+            clamp(9px, 2.7vw, 12px);
+
+        letter-spacing: 0.5px;
+
+        white-space: nowrap;
+
+    }
+
+
+
+    /* WATCHLIST AD */
+
+    .watchlist-ad {
+
+        flex: 1 1 auto;
+
+        min-width: 0;
+
+        height:
+
+            clamp(20px, 5.5vw, 25px);
+
+        margin-top: -20px;
+
+        margin-left:
+
+            clamp(5px, 2vw, 12px);
+
+        margin-right: 0;
+
+        padding: 0 3px;
+
+        font-size:
+
+            clamp(5px, 1.6vw, 7px);
+
+        white-space: nowrap;
+
+        overflow: visible;
+
+        text-overflow: clip;
+
+    }
+
+
+
+    .watchlist-ad-text {
+
+        white-space: nowrap;
+
+    }
+
+    .watchlist-cards {
+        grid-template-columns: repeat(2, minmax(0, 160px));
+        gap: 5px;
+    }
+
+
+
+
 
 }
 
@@ -4844,6 +5355,77 @@ body {
         font-size: 9px;
         line-height: 1.25;
     }
+
+
+    /* WATCHLIST — VERY SMALL PHONES */
+
+.watchlist-heading-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 22px;
+    margin-bottom: 8px;
+    gap: 0;
+}
+
+.watchlist-section h2 {
+    flex: 0 0 auto;
+    margin: 0;
+
+    font-size: 9px;
+    letter-spacing: 0.5px;
+
+    white-space: nowrap;
+}
+
+.watchlist-ad {
+    flex: 1 1 auto;
+    min-width: 0;
+
+    height: 20px;
+
+    margin-top: 2px;
+    margin-left: 5px;
+    margin-right: 0;
+
+    padding: 0 3px;
+
+    box-sizing: border-box;
+
+    font-size: 5px;
+
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+.watchlist-ad-text {
+    white-space: nowrap;
+    text-align: center;
+}
+
+
+
+
+    .watchlist-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .watchlist-today-card {
+        padding: 6px;
+        border-width: 3px;
+    }
+
+    .watchlist-today-card h3 {
+        font-size: 13px;
+        margin-top: 45px;
+    }
+
+    .watchlist-today-details p {
+        font-size: 9px;
+    }
+
 }
 
 /* Respect reduced-motion preferences */
