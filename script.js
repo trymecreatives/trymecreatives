@@ -1341,3 +1341,112 @@ const SUPABASE_KEY = "sb_publishable_hg5dj-tO1IbtfTIC4c-ALA_ihLAYzvU";
     startAutoPlay();
 })();
 
+
+
+
+/* =========================================================
+   WATCHLIST AD
+   ROTATING ADVERTISING TEXT
+   ========================================================= */
+
+const watchlistAdText =
+    document.querySelector(".watchlist-ad-text");
+
+if (watchlistAdText) {
+
+    const watchlistMessages = [
+        " ADVERTISE ON THIS SPACE ",
+        " FOR LOW PRICES ",
+        " 1 MONTH CONTRACT "
+    ];
+
+    let watchlistCurrentMessage = 0;
+
+    setInterval(function () {
+
+        watchlistAdText.classList.add(
+            "ad-changing"
+        );
+
+        setTimeout(function () {
+
+            watchlistCurrentMessage =
+                (watchlistCurrentMessage + 1) %
+                watchlistMessages.length;
+
+            watchlistAdText.textContent =
+                watchlistMessages[
+                    watchlistCurrentMessage
+                ];
+
+            watchlistAdText.classList.remove(
+                "ad-changing"
+            );
+
+        }, 250);
+
+    }, 3000);
+
+}
+
+
+
+/* =========================================
+   WATCHLIST TODAY IMAGE / VIDEO SWITCHING
+   ========================================= */
+
+document.querySelectorAll(".watchlist-today-card").forEach(function (card) {
+
+    const media = Array.from(
+        card.querySelectorAll(".watchlist-today-media")
+    );
+
+    if (media.length === 0) return;
+
+    let currentIndex = 0;
+    let switchTimer;
+
+    function nextMedia() {
+        showMedia((currentIndex + 1) % media.length);
+    }
+
+    function showMedia(index) {
+
+        clearTimeout(switchTimer);
+
+        media.forEach(function (item) {
+            item.classList.remove("status-active");
+
+            if (item.tagName === "VIDEO") {
+                item.pause();
+                item.currentTime = 0;
+                item.onended = null;
+            }
+        });
+
+        currentIndex = index;
+
+        const current = media[currentIndex];
+
+        current.classList.add("status-active");
+
+        if (current.tagName === "VIDEO") {
+
+            current.onended = nextMedia;
+
+            current.play().catch(function () {
+                switchTimer = setTimeout(nextMedia, 4000);
+            });
+
+        } else {
+
+            switchTimer = setTimeout(nextMedia, 4000);
+
+        }
+    }
+
+    showMedia(0);
+
+});
+
+
