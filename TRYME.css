@@ -3080,10 +3080,28 @@ body {
 
 .watchlist-cards {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 160px));
+
+    grid-auto-flow: column;
+    grid-auto-columns: 160px;
+    grid-template-columns: unset;
+
     gap: 5px;
+
     width: 100%;
     box-sizing: border-box;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+     scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+
+.watchlist-cards::-webkit-scrollbar {
+    display: none;
 }
 
 /* TODAY CARD */
@@ -3284,6 +3302,40 @@ body {
     text-shadow: 1px 1px 4px #000000;
     position: absolute;
     z-index: 3;
+    transition: color 0.3s ease;
+}
+
+.watchlist-cards.watchlist-details-hidden
+.watchlist-today-icon {
+    color: #808080 !important;
+}
+
+/* WATCHLIST EYE ICON BUTTON */
+
+button.watchlist-today-icon {
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    color: #FFD700;
+}
+
+/* HIDE DETAILS AND AVAILABLE ON */
+
+.watchlist-cards.watchlist-details-hidden
+.watchlist-today-details,
+
+.watchlist-cards.watchlist-details-hidden
+.watchlist-today-available {
+    display: none !important;
+}
+
+
+/* SPACE BETWEEN WATCHLIST ROWS */
+
+.watchlist-cards + .watchlist-cards {
+    margin-top: 15px;
 }
 
 
@@ -4883,11 +4935,16 @@ body {
 
     }
 
-    .watchlist-cards {
-        grid-template-columns: repeat(2, minmax(0, 160px));
-        gap: 5px;
-    }
+  .watchlist-cards {
+    grid-auto-flow: column;
+    grid-auto-columns: 160px;
+    grid-template-columns: unset;
 
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    gap: 5px;
+}
 
 
 
@@ -5407,10 +5464,16 @@ body {
 
 
 
-    .watchlist-cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 4px;
-    }
+ .watchlist-cards {
+    grid-auto-flow: column;
+    grid-auto-columns: 160px;
+    grid-template-columns: unset;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    gap: 4px;
+}
 
     .watchlist-today-card {
         padding: 6px;
