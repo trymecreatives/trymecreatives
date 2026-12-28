@@ -489,12 +489,12 @@ if (playlistItems.length > 0 && playlistInfo) {
 
     
 13: {
-    title: "Playlist 13",
-    songs: "0",
-    age: "18+",
+    title: "00:3426TH122026",
+    songs: "8",
+    age: "20+",
     by: "tryme creatives",
-    image: "YOUR-IMAGE-13.jpg",
-    youtube: "YOUR-YOUTUBE-LINK-13"
+    image: "7.jpg",
+    youtube: "https://www.youtube.com/watch?v=3aIjM1YGOO8&list=PLV5Y5KtYf-KA"
 },
 14: {
     title: "Playlist 14",
@@ -1356,8 +1356,8 @@ if (watchlistAdText) {
 
     const watchlistMessages = [
         " ADVERTISE ON THIS SPACE ",
-        " FOR LOW PRICES ",
-        " 1 MONTH CONTRACT "
+        " TRYME FOR BEST WATCHLIST EXPERIENCES ",
+        " 1 MONTH + CONTRACT "
     ];
 
     let watchlistCurrentMessage = 0;
@@ -1449,4 +1449,45 @@ document.querySelectorAll(".watchlist-today-card").forEach(function (card) {
 
 });
 
+/* =====================================================
+   WATCHLIST — SHOW / HIDE ALL CARD DETAILS
+   ===================================================== */
+
+document.querySelectorAll(".watchlist-cards").forEach(function (row) {
+
+    row.addEventListener("click", function (event) {
+
+        const eyeButton = event.target.closest(
+            ".watchlist-today-icon"
+        );
+
+        if (!eyeButton || !row.contains(eyeButton)) {
+            return;
+        }
+
+        const isHidden = row.classList.toggle(
+            "watchlist-details-hidden"
+        );
+
+        row.querySelectorAll(".watchlist-today-icon").forEach(
+            function (button) {
+
+                button.setAttribute(
+                    "aria-expanded",
+                    String(!isHidden)
+                );
+
+                button.setAttribute(
+                    "aria-label",
+                    isHidden
+                        ? "Show watchlist details"
+                        : "Hide watchlist details"
+                );
+
+            }
+        );
+
+    });
+
+});
 
